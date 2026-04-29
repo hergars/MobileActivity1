@@ -1,0 +1,84 @@
+package com.example.equiposbio
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.equiposbio.ui.screens.DeviceDetailScreen
+import com.example.equiposbio.ui.screens.InventoryScreen
+import com.example.equiposbio.ui.screens.LoginScreen
+import com.example.equiposbio.ui.screens.MaintenanceScreen
+import com.example.equiposbio.ui.theme.EquiposBIoTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            EquiposBIoTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    AppNavigation()
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppNavigation() {
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = "login") {
+        composable("login") {
+            LoginScreen(onLoginSuccess = {
+                navController.navigate("inventory") {
+                    popUpTo("login") { inclusive = true }
+                }
+            })
+        }
+        composable("inventory") {
+            InventoryScreen(onDeviceClick = { device ->
+                navController.navigate("detail/${device.id}")
+            })
+        }
+        composable(
+            route = "detail/{deviceId}",
+            arguments = listOf(navArgument("deviceId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val deviceId = backStackEntry.arguments?.getString("deviceId") ?: ""
+            DeviceDetailScreen(
+                deviceId = deviceId,
+                onBackClick = { navController.popBackStack() },
+                onMaintenanceClick = { id ->
+                    navController.navigate("maintenance/$id")
+                }
+            )
+        }
+        composable(
+            route = "maintenance/{deviceId}",
+            arguments = listOf(navArgument("deviceId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val deviceId = backStackEntry.arguments?.getString("deviceId") ?: ""
+            MaintenanceScreen(
+                deviceId = deviceId,
+                onBackClick = { navController.popBackStack() },
+                onSaveSuccess = {
+                    navController.popBackStack("inventory", inclusive = false)
+                }
+            )
+        }
+    }
+}
