@@ -18,18 +18,25 @@ import com.example.equiposbio.ui.screens.InventoryScreen
 import com.example.equiposbio.ui.screens.LoginScreen
 import com.example.equiposbio.ui.screens.MaintenanceScreen
 import com.example.equiposbio.ui.theme.EquiposBIoTheme
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 
 class MainActivity : ComponentActivity() {
+
+    private lateinit var auth : FirebaseAuth
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        auth = Firebase.auth
         setContent {
             EquiposBIoTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    AppNavigation()
+                    AppNavigation(auth)
                 }
             }
         }
@@ -38,16 +45,14 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppNavigation() {
+fun AppNavigation(auth: FirebaseAuth) {
     val navController = rememberNavController()
 
     NavHost(navController = navController, startDestination = "login") {
         composable("login") {
-            LoginScreen(onLoginSuccess = {
-                navController.navigate("inventory") {
-                    popUpTo("login") { inclusive = true }
-                }
-            })
+            LoginScreen(OnNavegarHome = {
+                navController.navigate("inventory")
+            }, auth)
         }
         composable("inventory") {
             InventoryScreen(onDeviceClick = { device ->

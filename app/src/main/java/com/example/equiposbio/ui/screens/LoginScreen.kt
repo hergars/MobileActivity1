@@ -19,15 +19,17 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.equiposbio.ui.components.CustomTextField
+import com.google.firebase.auth.FirebaseAuth
 
 /**
  * Interfaz de inicio de sesión para el sistema de gestión de equipos biomédicos.
   */
 @Composable
-fun LoginScreen(onLoginSuccess: () -> Unit) {
+fun LoginScreen(OnNavegarHome: () -> Unit, auth: FirebaseAuth) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
+    var passwordVisible by remember { mutableStateOf(false)}
+    var  login by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -72,16 +74,28 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
 
         // Botón de Ingreso
         Button(
-            onClick = onLoginSuccess,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
-            shape = MaterialTheme.shapes.medium
+            shape = MaterialTheme.shapes.medium,
+            onClick = {
+                auth.signInWithEmailAndPassword(email, password)
+                    .addOnCompleteListener { task ->
+                        if (task.isSuccessful) {
+                            login = "Accediendo al Home"
+                            OnNavegarHome()
+                        } else {
+                            // Manejar el error de inicio de sesión
+                            login = "Error de inicio de sesión"
+                        }
+                    }
+            }
         ) {
             Text("INICIAR SESIÓN", fontSize = 16.sp)
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+        Text(login, fontSize = 16.sp)
 
     }
 }

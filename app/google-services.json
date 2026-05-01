@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "852979926178",
+    "project_id": "equipos-biomedicos-3107a",
+    "storage_bucket": "equipos-biomedicos-3107a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:852979926178:android:2ce608f1ba674d33e5c3fb",
+        "android_client_info": {
+          "package_name": "com.example.equiposbio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_NZHSnDdCK8b3Nydl_VLuKySaemC73mc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
