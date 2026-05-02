@@ -26,6 +26,7 @@ lifecycleViewModelNavigation3 = "2.10.0"
 firebaseBom = "34.11.0"
 serviceGoogle = "4.4.4"
 junitJupiter = "5.14.0"
+lifecycleViewmodelKtx = "2.10.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -66,6 +67,7 @@ firebase-bom = {module = "com.google.firebase:firebase-bom", version.ref = "fire
 firebase-auth = {module = "com.google.firebase:firebase-auth"}
 firebase-firestore = {module = "com.google.firebase:firebase-firestore"}
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junitJupiter" }
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

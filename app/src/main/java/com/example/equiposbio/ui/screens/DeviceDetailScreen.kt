@@ -2,24 +2,23 @@ package com.example.equiposbio.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.example.equiposbio.data.local.database.EquiposDatabase
+import com.example.equiposbio.data.local.repository.DeviceDetailViewModelFactory
+import com.example.equiposbio.data.local.repository.EquipoRepositoryImple
 import com.example.equiposbio.ui.components.DeviceStatusBadge
 import com.example.equiposbio.viewmodel.DeviceDetailViewModel
 
@@ -30,14 +29,27 @@ import com.example.equiposbio.viewmodel.DeviceDetailViewModel
 @Composable
 fun DeviceDetailScreen(
     deviceId: String,
-    viewModel: DeviceDetailViewModel = viewModel(),
+    //viewModel: DeviceDetailViewModel = viewModel(),
     onBackClick: () -> Unit,
     onMaintenanceClick: (String) -> Unit
 ) {
-    val device by viewModel.device.collectAsState()
+
+    val context = LocalContext.current
+    val db = EquiposDatabase.getInstance(context)
+
+    val repository = EquipoRepositoryImple(db.equipoDao())
+    val factory = DeviceDetailViewModelFactory(repository)
+
+    val viewModel: DeviceDetailViewModel = viewModel(factory = factory)
+
+    // Se utiliza .value directamente para evitar problemas con el delegado 'by' en algunas versiones
+    val deviceState = viewModel.device.collectAsState()
+    val device = deviceState.value
 
     LaunchedEffect(deviceId) {
-        viewModel.loadDevice(deviceId)
+        deviceId.toIntOrNull()?.let { id ->
+            viewModel.loadDevice(id)
+        }
     }
 
     Scaffold(

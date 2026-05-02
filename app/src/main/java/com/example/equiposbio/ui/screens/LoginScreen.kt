@@ -68,6 +68,7 @@ fun LoginScreen(OnNavegarHome: () -> Unit, auth: FirebaseAuth) {
             value = password,
             onValueChange = { password = it },
             label = "Contraseña",
+            visualTransformation = PasswordVisualTransformation()
         )
 
         Spacer(modifier = Modifier.height(24.dp))

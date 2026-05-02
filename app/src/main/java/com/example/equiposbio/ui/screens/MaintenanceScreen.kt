@@ -6,10 +6,14 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.equiposbio.model.DeviceStatus
+import com.example.equiposbio.data.local.database.EquiposDatabase
+import com.example.equiposbio.data.local.repository.EquipoRepositoryImple
+import com.example.equiposbio.data.local.repository.MaintenanceViewModelFactory
+import com.example.equiposbio.data.model.DeviceStatus
 import com.example.equiposbio.ui.components.CustomTextField
 import com.example.equiposbio.viewmodel.MaintenanceViewModel
 /**
@@ -18,8 +22,15 @@ import com.example.equiposbio.viewmodel.MaintenanceViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MaintenanceScreen(
-    deviceId: String,
-    viewModel: MaintenanceViewModel = viewModel(),
+    deviceId: Int,
+    //viewModel: MaintenanceViewModel = viewModel(),
+    viewModel: MaintenanceViewModel = run {
+        val context = LocalContext.current
+        val db = EquiposDatabase.getInstance(context)
+        val repository = EquipoRepositoryImple(db.equipoDao())
+        val factory = MaintenanceViewModelFactory(repository)
+        viewModel(factory = factory)
+    },
     onBackClick: () -> Unit,
     onSaveSuccess: () -> Unit
 ) {
@@ -96,7 +107,7 @@ fun MaintenanceScreen(
 
             Button(
                 onClick = {
-                    viewModel.saveMaintenance(deviceId, report, selectedStatus)
+                    viewModel.saveMaintenance(deviceId.toString(), report, selectedStatus)
                     onSaveSuccess()
                 },
                 modifier = Modifier.fillMaxWidth(),

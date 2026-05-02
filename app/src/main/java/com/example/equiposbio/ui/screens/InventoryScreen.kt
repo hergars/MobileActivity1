@@ -14,9 +14,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.example.equiposbio.model.BiomedicalDevice
+import com.example.equiposbio.data.model.BiomedicalDevice
 import com.example.equiposbio.ui.components.DeviceStatusBadge
 import com.example.equiposbio.viewmodel.InventoryViewModel
 
@@ -29,7 +30,7 @@ fun InventoryScreen(
     viewModel: InventoryViewModel = viewModel(),
     onDeviceClick: (BiomedicalDevice) -> Unit
 ) {
-    val devices by viewModel.devices.collectAsState()
+    val devices by viewModel.devices.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {

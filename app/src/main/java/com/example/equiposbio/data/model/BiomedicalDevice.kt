@@ -1,11 +1,17 @@
-package com.example.equiposbio.model
+package com.example.equiposbio.data.model
 
 /**
  * Define los estados técnicos posibles en los que se puede encontrar
  * un equipo biomédico dentro del inventario.
  */
-enum class DeviceStatus {
-    OPERATIVO, MANTENIMIENTO, FALLA
+enum class DeviceStatus(val status: Int) {
+    OPERATIVO(1), MANTENIMIENTO(2), FALLA(3);
+
+    companion object {
+        fun fromInt(status: Int) : DeviceStatus{
+            return entries.find {it.status == status} ?: OPERATIVO
+        }
+    }
 }
 
 /**
@@ -14,7 +20,7 @@ enum class DeviceStatus {
  *
  */
 data class BiomedicalDevice(
-    val id: String,
+    val id: Int?,
     val name: String,
     val brand: String,
     val model: String,
