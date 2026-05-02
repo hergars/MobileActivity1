@@ -82,7 +82,7 @@ fun AppNavigation(db: EquiposDatabase,auth: FirebaseAuth) {
                 }
             )
         }
-        composable(
+        /*composable(
             route = "maintenance/{deviceId}",
             arguments = listOf(navArgument("deviceId") { type = NavType.IntType })
         ) { backStackEntry ->
@@ -95,6 +95,6 @@ fun AppNavigation(db: EquiposDatabase,auth: FirebaseAuth) {
                     navController.popBackStack("inventory", inclusive = false)
                 }
             )
-        }
+        }*/
     }
 }

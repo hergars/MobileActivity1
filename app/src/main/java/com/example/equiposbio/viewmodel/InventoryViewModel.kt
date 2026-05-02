@@ -46,9 +46,9 @@ class InventoryViewModel(val equipoRepository: EquipoRepositorio/*private val re
 
     private fun loadDevices() {
         _devicesload.value = sampledevices
-        val  equipoBio = BiomedicalDevice(null, "Monitor de Signos Vitales", "Philips", "Goldway", DeviceStatus.MANTENIMIENTO, "2023-08-20",
-            "Monitor multiparámetros.",
-            "https://www.buhlerpharma.net/sites/default/files/productos/2.-Monitor-de-signos-vitales.jpg")
+        val  equipoBio = BiomedicalDevice(null, "Mesa de Cirugia", "Triden BenQ", "Dr. Max 700S", DeviceStatus.OPERATIVO, "2025-04-20",
+            "Mesa con movimientos para cirugia",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrf48uiCTEiDbOpdU3ogaz-3o4fpc_f4x9vg&s")
 
         viewModelScope.launch {
             equipoRepository.insertEquipo(equipoBio)

@@ -62,14 +62,14 @@ fun DeviceDetailScreen(
                     }
                 }
             )
-        },
+        }/*,
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { onMaintenanceClick(deviceId) },
                 icon = { Icon(Icons.Default.Build, contentDescription = null) },
                 text = { Text("Registrar Mantenimiento") }
             )
-        }
+        }*/
     ) { padding ->
         device?.let { item ->
             Column(

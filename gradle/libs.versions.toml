@@ -17,7 +17,7 @@ material3 = "1.4.0"
 kotlinSerialization = "2.2.21"
 kotlinxSerializationCore = "1.9.0"
 
-ksp = "2.3.6"
+ksp = "2.3.7"
 room = "2.8.4"
 lifecycle = "2.10.0"
 
