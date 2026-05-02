@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.equiposbio.data.local.database.EquiposDatabase
 import com.example.equiposbio.data.local.repository.EquipoRepositoryImple
+import com.example.equiposbio.ui.screens.AddDeviceScreen
 import com.example.equiposbio.ui.screens.DeviceDetailScreen
 import com.example.equiposbio.ui.screens.InventoryScreen
 import com.example.equiposbio.ui.screens.LoginScreen
@@ -65,9 +66,20 @@ fun AppNavigation(db: EquiposDatabase,auth: FirebaseAuth) {
             val InventoryViewModel = viewModel<InventoryViewModel>() {
                 InventoryViewModel(EquipoRepositoryImple(db.equipoDao()))
             }
-            InventoryScreen(onDeviceClick = { device ->
-                navController.navigate("detail/${device.id}")
-            })
+            InventoryScreen(
+                onDeviceClick = { device ->
+                    navController.navigate("detail/${device.id}")
+                },
+                onAddDeviceClick = {
+                    navController.navigate("add_device")
+                }
+            )
+        }
+        composable("add_device") {
+            AddDeviceScreen(
+                onBackClick = { navController.popBackStack() },
+                onSaveSuccess = { navController.popBackStack() }
+            )
         }
         composable(
             route = "detail/{deviceId}",

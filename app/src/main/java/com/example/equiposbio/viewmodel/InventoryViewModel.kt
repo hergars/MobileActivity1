@@ -60,4 +60,11 @@ class InventoryViewModel(val equipoRepository: EquipoRepositorio/*private val re
             }
         }*/
     }
+
+    // Dentro de InventoryViewModel
+    fun deleteDevice(device: BiomedicalDevice) {
+        viewModelScope.launch {
+            equipoRepository.deleteEquipo(device)
+        }
+    }
 }
