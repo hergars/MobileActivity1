@@ -21,7 +21,6 @@ import com.example.equiposbio.ui.screens.AddDeviceScreen
 import com.example.equiposbio.ui.screens.DeviceDetailScreen
 import com.example.equiposbio.ui.screens.InventoryScreen
 import com.example.equiposbio.ui.screens.LoginScreen
-import com.example.equiposbio.ui.screens.MaintenanceScreen
 import com.example.equiposbio.ui.theme.EquiposBIoTheme
 import com.example.equiposbio.viewmodel.InventoryViewModel
 import com.google.firebase.Firebase

@@ -50,9 +50,9 @@ class InventoryViewModel(val equipoRepository: EquipoRepositorio/*private val re
             "Mesa con movimientos para cirugia",
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrf48uiCTEiDbOpdU3ogaz-3o4fpc_f4x9vg&s")
 
-        viewModelScope.launch {
+        /*viewModelScope.launch {
             equipoRepository.insertEquipo(equipoBio)
-        }
+        }*/
 
         /*viewModelScope.launch {
             EquipoRepositorio.getDevices().collect {
